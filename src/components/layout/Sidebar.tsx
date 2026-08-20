@@ -26,7 +26,8 @@ import {
   Database,
   Sparkles,
   School,
-  RotateCcw
+  RotateCcw,
+  LogOut
 } from 'lucide-react';
 
 interface SidebarProps {
@@ -52,7 +53,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isOpenMobile,
   onCloseMobile
 }) => {
-  const { currentUser, schoolProfile, resetToDemoData } = useApp();
+  const { currentUser, schoolProfile, resetToDemoData, logout } = useApp();
 
   // Collapsible section state
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({
@@ -280,8 +281,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </nav>
 
         {/* User Footer Profile */}
-        <div className="p-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
-          <div className="flex items-center gap-3 min-w-0">
+        <div className="p-3.5 border-t border-slate-800 bg-slate-900 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2.5 min-w-0 flex-1">
             <div className="w-8 h-8 rounded-full bg-slate-700 text-white flex items-center justify-center text-xs font-bold shrink-0">
               {getInitials(currentUser?.name || 'AD')}
             </div>
@@ -295,17 +296,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          <button
-            onClick={() => {
-              if (confirm('Kembalikan database ke contoh demo?')) {
-                resetToDemoData();
-              }
-            }}
-            title="Reset data demo"
-            className="p-1.5 text-slate-400 hover:text-amber-400 hover:bg-slate-800 rounded-md transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-          </button>
+          <div className="flex items-center gap-1 shrink-0">
+            <button
+              onClick={() => {
+                if (confirm('Kembalikan database ke contoh demo?')) {
+                  resetToDemoData();
+                }
+              }}
+              title="Reset data demo"
+              className="p-1.5 text-slate-400 hover:text-amber-400 hover:bg-slate-800 rounded-md transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+            </button>
+            <button
+              onClick={() => {
+                if (confirm('Apakah Anda yakin ingin keluar dari sistem?')) {
+                  logout();
+                }
+              }}
+              title="Keluar / Logout"
+              className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-slate-800 rounded-md transition-colors"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+            </button>
+          </div>
         </div>
       </aside>
     </>

@@ -4,6 +4,7 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { Breadcrumb } from './components/layout/Breadcrumb';
 import { NotificationToast } from './components/common/NotificationToast';
+import { LoginView } from './components/auth/LoginView';
 
 // Module Views
 import { DashboardView } from './components/dashboard/DashboardView';
@@ -252,10 +253,25 @@ const MainLayout: React.FC = () => {
   );
 };
 
+const AppContent: React.FC = () => {
+  const { isAuthenticated } = useApp();
+
+  if (!isAuthenticated) {
+    return (
+      <>
+        <LoginView />
+        <NotificationToast />
+      </>
+    );
+  }
+
+  return <MainLayout />;
+};
+
 export default function App() {
   return (
     <AppProvider>
-      <MainLayout />
+      <AppContent />
     </AppProvider>
   );
 }

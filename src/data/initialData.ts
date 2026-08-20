@@ -1430,6 +1430,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-admin',
     username: 'admin',
+    password: 'admin123',
     name: 'Rizky Maulana, S.Kom. (Operator)',
     email: 'operator@smpmerdeka1.sch.id',
     role: 'admin',
@@ -1440,6 +1441,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-kepsek',
     username: 'kepsek',
+    password: 'kepsek123',
     name: 'Drs. H. Ahmad Fauzi, M.Pd. (Kepsek)',
     email: 'ahmad.fauzi@smpmerdeka1.sch.id',
     role: 'kepala_sekolah',
@@ -1451,6 +1453,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-walas',
     username: 'walas7a',
+    password: 'walas123',
     name: 'Siti Rahmawati, S.Pd., M.Si. (Walas VII-A)',
     email: 'siti.rahma@smpmerdeka1.sch.id',
     role: 'wali_kelas',
@@ -1462,6 +1465,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-guru',
     username: 'guru_ipa',
+    password: 'guru123',
     name: 'Budi Santoso, S.Pd. (Guru IPA)',
     email: 'budi.santoso@smpmerdeka1.sch.id',
     role: 'guru',
@@ -1473,6 +1477,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-tu',
     username: 'tatausaha',
+    password: 'tu123',
     name: 'Bambang Irawan, S.E. (Kepala TU)',
     email: 'bambang.tu@smpmerdeka1.sch.id',
     role: 'tata_usaha',
@@ -1484,6 +1489,7 @@ export const initialUsers: User[] = [
   {
     id: 'usr-siswa',
     username: 'siswa',
+    password: 'siswa123',
     name: 'Ahmad Faiz Al-Ghifari (Siswa VII-A)',
     email: 'faiz.ghifari@siswa.smpmerdeka1.sch.id',
     role: 'siswa',

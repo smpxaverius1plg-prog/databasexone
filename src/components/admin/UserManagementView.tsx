@@ -66,7 +66,8 @@ export const UserManagementView: React.FC = () => {
   };
 
   const handleResetPassword = (u: User) => {
-    showToast(`Password untuk pengguna ${u.username} berhasil di-reset ke default (smp123)!`, 'info');
+    updateUser(u.id, { password: 'smp123' });
+    showToast(`Password untuk akun ${u.username} berhasil di-reset ke default (smp123)!`, 'success');
   };
 
   const filtered = users.filter(u => {

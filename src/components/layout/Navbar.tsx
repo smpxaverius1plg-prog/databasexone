@@ -12,7 +12,8 @@ import {
   ChevronDown,
   Settings,
   Database,
-  CheckCircle2
+  CheckCircle2,
+  LogOut
 } from 'lucide-react';
 
 interface NavbarProps {
@@ -32,7 +33,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu, onNavigate, ac
     activeSemester,
     setActiveSemester,
     announcements,
-    backupDatabase
+    backupDatabase,
+    logout
   } = useApp();
 
   const [showRoleDropdown, setShowRoleDropdown] = useState(false);
@@ -213,10 +215,21 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu, onNavigate, ac
                     onNavigate('pengguna');
                     setShowRoleDropdown(false);
                   }}
-                  className="text-slate-600 hover:text-blue-600 flex items-center gap-1.5 py-0.5"
+                  className="text-slate-600 hover:text-blue-600 flex items-center gap-1.5 py-0.5 font-medium"
                 >
                   <Settings className="w-3.5 h-3.5" />
                   Kelola Pengguna
+                </button>
+                <button
+                  onClick={() => {
+                    setShowRoleDropdown(false);
+                    logout();
+                  }}
+                  className="text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2 py-1 rounded-md flex items-center gap-1 font-semibold transition-colors"
+                  title="Keluar dari sistem"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  Keluar
                 </button>
               </div>
             </div>

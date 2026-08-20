@@ -3,6 +3,7 @@ export type UserRole = 'admin' | 'kepala_sekolah' | 'guru' | 'wali_kelas' | 'tat
 export interface User {
   id: string;
   username: string;
+  password?: string;
   name: string;
   fullName?: string;
   email: string;

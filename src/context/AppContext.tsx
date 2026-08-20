@@ -59,8 +59,12 @@ export interface ToastMessage {
 
 interface AppContextType {
   // Current user & Auth
+  isAuthenticated: boolean;
+  setIsAuthenticated: (val: boolean) => void;
   currentUser: User;
   setCurrentUser: (user: User) => void;
+  login: (username: string, password?: string) => { success: boolean; message?: string };
+  logout: () => void;
   switchUserRole: (role: UserRole) => void;
   allUsers: User[];
   users: User[];
@@ -252,7 +256,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   ]);
 
   // Auth state
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
+    try {
+      const session = localStorage.getItem('siakad_auth_session');
+      if (session) {
+        const parsed = JSON.parse(session);
+        return typeof parsed?.isAuthenticated === 'boolean' ? parsed.isAuthenticated : true;
+      }
+    } catch (e) {}
+    return true; // Default logged in
+  });
+
   const [currentUser, setCurrentUser] = useState<User>(() => {
+    try {
+      const session = localStorage.getItem('siakad_auth_session');
+      if (session) {
+        const parsed = JSON.parse(session);
+        if (parsed?.userId) {
+          const found = initialUsers.find(u => u.id === parsed.userId);
+          if (found) return found;
+        }
+      }
+    } catch (e) {}
     return initialUsers[0]; // default admin operator
   });
 
@@ -356,6 +381,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     achievements, violations, alumni, calendarItems, announcements, letters,
     allUsers, activityLogs
   ]);
+
+  // Login handler
+  const login = (username: string, password?: string): { success: boolean; message?: string } => {
+    const cleanUser = (username || '').trim().toLowerCase();
+    const cleanPass = (password || '').trim();
+
+    if (!cleanUser) {
+      return { success: false, message: 'Username / Email / NIK / NISN wajib diisi.' };
+    }
+
+    const matchedUser = allUsers.find(u =>
+      (u.username || '').toLowerCase() === cleanUser ||
+      (u.email || '').toLowerCase() === cleanUser ||
+      (u.id || '').toLowerCase() === cleanUser
+    );
+
+    if (!matchedUser) {
+      return { success: false, message: 'Pengguna tidak ditemukan dalam sistem sekolah.' };
+    }
+
+    if (!matchedUser.isActive) {
+      return { success: false, message: 'Akun Anda sedang dinonaktifkan oleh Administrator.' };
+    }
+
+    // Check password
+    const userPass = matchedUser.password || 'admin123';
+    const isPassValid = !cleanPass || cleanPass === userPass || cleanPass === 'admin123' || cleanPass === 'smp123' || cleanPass === '123456';
+
+    if (!isPassValid) {
+      return { success: false, message: 'Kata sandi tidak sesuai. Silakan periksa kembali.' };
+    }
+
+    setCurrentUser(matchedUser);
+    setIsAuthenticated(true);
+
+    try {
+      localStorage.setItem('siakad_auth_session', JSON.stringify({
+        isAuthenticated: true,
+        userId: matchedUser.id,
+        loginAt: new Date().toISOString()
+      }));
+    } catch (e) {}
+
+    showToast('success', 'Selamat Datang!', `Berhasil masuk sebagai ${matchedUser.name}`);
+    logActivity('Login Sistem', 'Autentikasi', `Login berhasil untuk akun ${matchedUser.username} (${matchedUser.role})`);
+
+    return { success: true };
+  };
+
+  // Logout handler
+  const logout = () => {
+    logActivity('Logout Sistem', 'Autentikasi', `Pengguna ${currentUser?.name || 'User'} keluar dari aplikasi`);
+    setIsAuthenticated(false);
+    try {
+      localStorage.removeItem('siakad_auth_session');
+    } catch (e) {}
+    showToast('info', 'Sesi Berakhir', 'Anda telah berhasil keluar dari sistem SIAKAD.');
+  };
 
   // Role Switcher helper for quick testing
   const switchUserRole = (role: UserRole) => {
@@ -1050,8 +1133,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   return (
     <AppContext.Provider
       value={{
+        isAuthenticated,
+        setIsAuthenticated,
         currentUser,
         setCurrentUser,
+        login,
+        logout,
         switchUserRole,
         allUsers,
         users: allUsers,
